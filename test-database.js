@@ -6,13 +6,13 @@ async function testConnection() {
   try {
     await client.connect()
     await client.db('admin').command({ ping: 1 })
-    console.log('MongoDB Atlas connected successfully')
+    console.log('The Bluetooth device iz ready to PEAR !!! ')
   } finally {
     await client.close()
   }
 }
 
 testConnection().catch(error => {
-  console.error('MongoDB connection failed:', error.message)
+  console.error('The Bluetooth device has failed to PEAR !!! :', error.message)
   process.exitCode = 1
 })

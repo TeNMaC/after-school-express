@@ -5,7 +5,7 @@ const database = require('../database')
 const router = express.Router()
 
 router.post('/', async (req, res) => {
-  const { name, phone, items } = req.body
+  const { name, phone, items } = req.body ?? {}
 
   const validName = typeof name === 'string' &&
     /^[\p{L} ]+$/u.test(name.trim())

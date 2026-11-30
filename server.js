@@ -22,6 +22,10 @@ app.use('/enrolment', enrolmentRouter)
 
 app.use('/images', express.static(path.join(__dirname, 'public/images')))
 
+app.use('/images', (req, res) => {
+  res.status(404).send('Image not found')
+})
+
 app.get('/', (req, res) => {
   res.json({
     status: 'running',

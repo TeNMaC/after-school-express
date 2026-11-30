@@ -2,6 +2,7 @@
 const express = require('express')
 const path = require('path')
 const cors = require('cors')
+const database = require('./database')
 const lessonsRouter = require('./routes/lessons')
 const ordersRouter = require('./routes/orders')
 const teachersRouter = require('./routes/teachers')
@@ -33,6 +34,21 @@ app.get('/', (req, res) => {
   })
 })
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server running on port ${PORT}`)
-})
+
+async function startServer() {
+  try {
+    await database.command({ ping: 1 })
+
+    console.log('MongoDB Atlas connected successfully')
+
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server running on port ${PORT}`)
+    })
+  } catch (error) {
+    console.error('MongoDB startup failed:', error.message)
+    process.exit(1)
+  }
+}
+
+startServer()
+
